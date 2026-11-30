@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aashritha &amp; Harish · The Wedding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#f7ead2;
+    --card:#fff8e9;
+    --ink:#1c1714;
+    --text:#3a2e26;
+    --muted:#765f4e;
+    --red:#8e1f2d;
+    --gold:#c79a3b;
+    --hair:rgba(91,52,26,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; overflow-x:hidden;}
+  body.locked{overflow:hidden;}
+  h1,h2,h3{font-family:'Fraunces',serif; color:var(--ink);}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--red); font-weight:600; display:block; margin-bottom:.8rem;
+  }
+
+  /* ---------- OPENING SCREEN ---------- */
+  .intro{
+    position:fixed; inset:0; z-index:50; background:var(--bg);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:1.2rem; padding:2rem; text-align:center;
+    transition:transform .8s cubic-bezier(.77,0,.175,1), opacity .8s ease;
+  }
+  .intro.hidden{transform:translateY(-100%); opacity:0; pointer-events:none;}
+  .intro h2{font-size:clamp(2.2rem,6vw,3rem); font-weight:900; color:var(--red); line-height:1.1;}
+  .intro-sub{font-family:'Fraunces',serif; font-style:italic; font-size:1.15rem; color:var(--ink);}
+  .intro-img{
+    width:min(100%,380px); height:300px; border-radius:140px 140px 12px 12px; overflow:hidden;
+    border:5px solid var(--gold); box-shadow:0 16px 35px rgba(74,33,24,.25);
+  }
+  .intro-img img{width:100%; height:100%; object-fit:cover; display:block;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+    font-family:'Inter',sans-serif; font-weight:700; font-size:.95rem; text-decoration:none;
+    padding:.85rem 1.7rem; border-radius:999px; cursor:pointer;
+    background:var(--red); color:#f7e7c6; border:1px solid var(--gold);
+    box-shadow:0 6px 18px rgba(80,20,20,.18); transition:transform .2s ease, background .2s ease;
+  }
+  .btn:hover{background:#a92838; transform:translateY(-2px);}
+
+  /* ---------- MUTE BUTTON ---------- */
+  .mute{
+    position:fixed; top:1rem; right:1rem; z-index:40;
+    width:2.4rem; height:2.4rem; border-radius:50%; cursor:pointer; font-size:1rem;
+    background:#f8edd8; border:1px solid var(--gold); color:var(--red);
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{
+    min-height:100svh; padding:5rem clamp(1.4rem,6vw,4rem) 3rem;
+    display:flex; flex-direction:column; justify-content:center; position:relative;
+  }
+  .wrap{max-width:620px; width:100%; margin:0 auto;}
+
+  /* 1. Hello */
+  .hello{
+    background-image:
+      linear-gradient(to bottom, rgba(247,234,210,.78), rgba(247,234,210,.9)),
+      url("hero-selfie.png");
+    background-size:cover; background-position:35% center;
+  }
+  .hello h1{font-size:clamp(3rem,11vw,4.8rem); font-weight:900; line-height:.95; letter-spacing:-.03em; margin-bottom:1rem;}
+  .hello h1 .amp{color:var(--red); font-weight:400; font-style:italic;}
+  .tagline{font-family:'Fraunces',serif; font-style:italic; font-size:1.25rem; color:var(--red); text-align:center; margin-top:1.8rem;}
+  .bio{font-size:1rem; line-height:1.6;}
+  .bio b{color:var(--red);}
+
+  .scroll-cue{
+    position:absolute; bottom:1.6rem; left:50%; transform:translateX(-50%);
+    font-family:'IBM Plex Mono',monospace; font-size:.7rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--red); text-decoration:none; text-align:center; animation:bob 2s ease-in-out infinite;
+  }
+  .scroll-cue span{display:block; color:var(--gold); font-size:1.1rem;}
+  @keyframes bob{0%,100%{transform:translate(-50%,0);} 50%{transform:translate(-50%,6px);}}
+
+  /* 2. Details */
+  .details h2, .place h2{font-size:clamp(2rem,6vw,2.8rem); font-weight:900; margin-bottom:1.6rem;}
+  .details h2 i, .place h2 i{color:var(--red); font-weight:400;}
+  .cards{display:flex; flex-direction:column; gap:1rem;}
+  .card{
+    background:var(--card); border:1px solid var(--hair); border-left:4px solid var(--gold);
+    border-radius:16px; padding:1.4rem 1.6rem;
+    box-shadow:0 6px 18px rgba(74,33,24,.06);
+  }
+  .label{
+    font-family:'Fraunces',serif; font-size:1.6rem; font-weight:900; font-style:italic;
+    color:var(--red); display:block; line-height:1.1;
+    padding-bottom:.6rem; margin-bottom:.8rem; border-bottom:1px dashed var(--hair);
+  }
+  .when{font-family:'Fraunces',serif; font-size:1.15rem; font-weight:700; color:var(--ink);}
+  .when em{color:var(--ink); font-style:normal;}
+  .time{
+    margin-top:.5rem; display:inline-block;
+    font-family:'IBM Plex Mono',monospace; font-size:.8rem; font-weight:600; letter-spacing:.06em;
+    color:var(--red); background:rgba(199,154,59,.15); border:1px solid rgba(199,154,59,.45);
+    padding:.3rem .7rem; border-radius:999px;
+  }
+  .addr{margin-top:.4rem; color:var(--muted); font-size:.95rem; line-height:1.5;}
+
+  /* 3. Map + end */
+  .map{border-radius:16px; overflow:hidden; border:1px solid var(--hair); background:var(--card); margin-bottom:1.4rem;}
+  .map iframe{width:100%; height:280px; border:0; display:block;}
+  .map-foot{padding:1.1rem 1.4rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;}
+  .map-foot p{font-size:.95rem; color:var(--muted);}
+  .map-foot b{display:block; font-family:'Fraunces',serif; color:var(--ink); font-size:1.05rem;}
+  .signoff{text-align:center; margin-top:2.4rem;}
+  .signoff p{color:var(--muted); margin-bottom:.6rem;}
+  .signoff h3{font-size:1.5rem; color:var(--red);}
+
+  @media (max-width:540px){
+    .map-foot .btn{width:100%;}
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- OPENING SCREEN -->
+<div class="intro" id="intro">
+  <h2>Aashritha &amp; Harish</h2>
+  <div class="intro-sub">✿ The Wedding ✿</div>
+  <div class="intro-img"><img src="temple-mandapam.png" alt="Temple and wedding mandapam"></div>
+  <button class="btn" onclick="openInvite()">Open the Invite ▶</button>
+</div>
+
+<button class="mute" id="mute" onclick="toggleMute()" aria-label="Mute music">🔊</button>
+
+<!-- 1. HELLO -->
+<section class="hello">
+  <div class="wrap">
+    <h1>Aashritha<br><span class="amp">&amp;</span> Harish</h1>
+    <p class="bio">
+      Meet <b>Harish Ramasamy</b>, an architect by profession and a lovely boy by heart, who fell for (and with)
+      <b>Aashritha Venkataraman</b>, a data analyst who ran every model she had and still couldn't find a variable
+      big enough to explain his charm.
+    </p>
+    <p class="tagline">#HariKiAashiqui</p>
+  </div>
+  <a class="scroll-cue" href="#details">Scroll<span>↓</span></a>
+</section>
+
+<!-- 2. DATE, TIME, VENUE -->
+<section class="details" id="details">
+  <div class="wrap">
+    <span class="eyebrow">Save the date</span>
+    <h2>And now, <i>the wedding.</i></h2>
+    <div class="cards">
+      <div class="card">
+        <span class="label">Reception</span>
+        <div class="when">Wednesday, <em>24 February 2027</em></div>
+        <div class="time">6:30 PM onwards</div>
+      </div>
+      <div class="card">
+        <span class="label">Muhurtham</span>
+        <div class="when">Thursday, <em>25 February 2027</em></div>
+        <div class="time">9:00 AM – 10:30 AM</div>
+      </div>
+      <div class="card">
+        <span class="label">Venue</span>
+        <div class="when">Swarna Sudarshan Wedding Hall</div>
+        <div class="addr">Gopal Nagar Main Road, Elumalai Salai St, Nanmangalam, Chennai, Tamil Nadu 600129</div>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#place">Scroll<span>↓</span></a>
+</section>
+
+<!-- 3. MAP + END -->
+<section class="place" id="place">
+  <div class="wrap">
+    <span class="eyebrow">Find your way</span>
+    <h2>See you <i>there.</i></h2>
+    <div class="map">
+      <iframe
+        src="https://www.google.com/maps?q=Swarna%20Sudarshan%20Wedding%20Hall%2C%20Gopal%20Nagar%20Main%20Road%2C%20Elumalai%20Salai%20St%2C%20Nanmangalam%2C%20Chennai%2C%20Tamil%20Nadu%20600129&output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Map to the venue"></iframe>
+      <div class="map-foot">
+        <p><b>Swarna Sudarshan Wedding Hall</b>Nanmangalam, Chennai</p>
+        <a class="btn" href="https://maps.google.com/?q=Swarna+Sudarshan+Wedding+Hall+Chennai" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+    </div>
+    <div class="signoff">
+      <p>We'd love to have you with us.</p>
+      <h3>Love, Aashritha &amp; Harish</h3>
+    </div>
+  </div>
+</section>
+
+<audio id="bgm" loop preload="auto">
+  <source src="Mangal_rang_short.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const bgm = document.getElementById('bgm');
+  const muteBtn = document.getElementById('mute');
+
+  function openInvite(){
+    bgm.volume = 0.55;
+    bgm.play().catch(() => {});
+    document.getElementById('intro').classList.add('hidden');
+    document.body.classList.remove('locked');
+  }
+
+  function toggleMute(){
+    bgm.muted = !bgm.muted;
+    muteBtn.textContent = bgm.muted ? '🔇' : '🔊';
+  }
+</script>
+</body>
+</html>
