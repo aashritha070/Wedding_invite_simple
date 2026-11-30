@@ -77,7 +77,7 @@
   }
   .hello h1{font-size:clamp(3rem,11vw,4.8rem); font-weight:900; line-height:.95; letter-spacing:-.03em; margin-bottom:1rem;}
   .hello h1 .amp{color:var(--red); font-weight:400; font-style:italic;}
-  .tagline{font-family:'Fraunces',serif; font-style:italic; font-size:1.25rem; color:var(--red); text-align:center; margin-top:1.8rem;}
+  .tagline{font-family:'Fraunces',serif; font-style:italic; font-size:clamp(1.6rem,4vw,2.2rem); color:var(--red); text-align:center; margin-top:1.8rem;}
   .bio{font-size:1rem; line-height:1.6;}
   .bio b{color:var(--red);}
 
@@ -108,8 +108,7 @@
   .time{
     margin-top:.5rem; display:inline-block;
     font-family:'IBM Plex Mono',monospace; font-size:.8rem; font-weight:600; letter-spacing:.06em;
-    color:var(--red); background:rgba(199,154,59,.15); border:1px solid rgba(199,154,59,.45);
-    padding:.3rem .7rem; border-radius:999px;
+    color:var(--red); 
   }
   .addr{margin-top:.4rem; color:var(--muted); font-size:.95rem; line-height:1.5;}
 
@@ -126,6 +125,10 @@
   @media (max-width:540px){
     .map-foot .btn{width:100%;}
   }
+
+  /* typing animation for the hashtag */
+  .type-caret{display:inline-block; width:2px; height:1em; background:currentColor; margin-left:2px; vertical-align:-0.12em; animation:caretBlink .8s step-end infinite;}
+  @keyframes caretBlink{50%{opacity:0;}}
 </style>
 </head>
 <body class="locked">
@@ -149,7 +152,7 @@
       <b>Aashritha Venkataraman</b>, a data analyst who ran every model she had and still couldn't find a variable
       big enough to explain his charm.
     </p>
-    <p class="tagline">#HariKiAashiqui</p>
+    <p class="tagline" id="tagline" data-text="#HariKiAashiqui">&nbsp;</p>
   </div>
   <a class="scroll-cue" href="#details">Scroll<span>↓</span></a>
 </section>
@@ -202,7 +205,7 @@
 </section>
 
 <audio id="bgm" loop preload="auto">
-  <source src="Mangal_rang_short.mp3" type="audio/mpeg">
+  <source src="Mangal_rang_long.mp3" type="audio/mpeg">
 </audio>
 
 <script>
@@ -214,11 +217,32 @@
     bgm.play().catch(() => {});
     document.getElementById('intro').classList.add('hidden');
     document.body.classList.remove('locked');
+    typeTagline();
   }
 
   function toggleMute(){
     bgm.muted = !bgm.muted;
     muteBtn.textContent = bgm.muted ? '🔇' : '🔊';
+  }
+
+  // Types out the hashtag once, the first time the invite is opened
+  let tagTyped = false;
+  function typeTagline(){
+    if (tagTyped) return;
+    tagTyped = true;
+    const el = document.getElementById('tagline');
+    const text = el.dataset.text;
+    el.textContent = '';
+    const out = document.createElement('span');
+    const caret = document.createElement('span');
+    caret.className = 'type-caret';
+    el.append(out, caret);
+    let i = 0;
+    setTimeout(function step(){
+      out.textContent = text.slice(0, ++i);
+      if (i < text.length) setTimeout(step, 90);
+      else setTimeout(() => caret.remove(), 1200);
+    }, 700);
   }
 </script>
 </body>
