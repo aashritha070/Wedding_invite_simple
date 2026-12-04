@@ -33,7 +33,7 @@
   .intro{
     position:fixed; inset:0; z-index:50; background:var(--bg);
     display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:1.2rem; padding:2rem; text-align:center;
+    padding:1.4rem; text-align:center; overflow-y:auto;
     transition:transform .8s cubic-bezier(.77,0,.175,1), opacity .8s ease;
   }
   .intro.hidden{transform:translateY(-100%); opacity:0; pointer-events:none;}
@@ -57,6 +57,12 @@
   /* ---------- MUTE BUTTON ---------- */
   .mute{
     position:fixed; top:1rem; right:1rem; z-index:40;
+    width:2.4rem; height:2.4rem; border-radius:50%; cursor:pointer; font-size:1rem;
+    background:#f8edd8; border:1px solid var(--gold); color:var(--red);
+  }
+
+  .back{
+    position:fixed; top:1rem; left:1rem; z-index:40;
     width:2.4rem; height:2.4rem; border-radius:50%; cursor:pointer; font-size:1rem;
     background:#f8edd8; border:1px solid var(--gold); color:var(--red);
   }
@@ -107,8 +113,9 @@
   .when em{color:var(--ink); font-style:normal;}
   .time{
     margin-top:.5rem; display:inline-block;
-    font-family:'IBM Plex Mono',monospace; font-size:1.1rem; font-weight:600; letter-spacing:.06em;
-    color:var(--red); 
+    font-family:'IBM Plex Mono',monospace; font-size:.8rem; font-weight:600; letter-spacing:.06em;
+    color:var(--red); background:rgba(199,154,59,.15); border:1px solid rgba(199,154,59,.45);
+    padding:.3rem .7rem; border-radius:999px;
   }
   .addr{margin-top:.4rem; color:var(--muted); font-size:.95rem; line-height:1.5;}
 
@@ -129,24 +136,49 @@
   /* typing animation for the hashtag */
   .type-caret{display:inline-block; width:2px; height:1em; background:currentColor; margin-left:2px; vertical-align:-0.12em; animation:caretBlink .8s step-end infinite;}
   @keyframes caretBlink{50%{opacity:0;}}
+
+  /* ---------- REDESIGNED OPENING CARD ---------- */
+  .inv{
+    position:relative; width:100%; max-width:420px; margin:auto;
+    background:#fff8e9; border:1px solid #c79a3b; border-radius:18px;
+    padding:1.6rem 1.4rem 1.8rem; text-align:center;
+    box-shadow:0 18px 40px rgba(74,33,24,.18);
+    outline:1px solid rgba(199,154,59,.45); outline-offset:-9px;
+    display:flex; flex-direction:column; align-items:center; gap:.9rem;
+  }
+  .inv-arch{
+    width:150px; height:170px; border-radius:80px 80px 10px 10px; overflow:hidden;
+    border:4px solid #c79a3b; box-shadow:0 10px 22px rgba(74,33,24,.2);
+  }
+  .inv-arch img{width:100%; height:100%; object-fit:cover; display:block;}
+  .inv-parents{font-family:'Fraunces',serif; font-style:italic; font-weight:600; font-size:clamp(.82rem,3.6vw,1rem); line-height:1.45; color:#1c1714;}
+  .inv-request{font-size:.82rem; line-height:1.6; color:#765f4e; letter-spacing:.02em;}
+  .inv-names{font-family:'Fraunces',serif; font-weight:700; color:#8e1f2d; line-height:1.2;}
+  .inv-names span{display:block; font-size:clamp(1rem,5vw,1.5rem); text-wrap:balance;}
+  .inv-names i{display:block; font-weight:400; font-size:.95rem; color:#765f4e; margin:.25rem 0;}
+  .inv-rule{width:60px; height:1px; background:#c79a3b; border:0;}
 </style>
 </head>
 <body class="locked">
 
 <!-- OPENING SCREEN -->
 <div class="intro" id="intro">
-  <h2>Aashritha &amp; Harish</h2>
-  <div class="intro-sub">✿ The Wedding ✿</div>
-  <div class="intro-img"><img src="temple-mandapam.png" alt="Temple and wedding mandapam"></div>
-  <button class="btn" onclick="openInvite()">Open the Invite ▶</button>
+  <div class="inv">
+    <div class="inv-arch"><img src="temple-mandapam.png" alt="Temple and wedding mandapam"></div>
+    <div class="inv-parents"><span style="white-space:nowrap">Gp Capt. Dr. R. Venkataraman (Retd.)</span><br>&amp; Smt. Revathi Venkataraman</div>
+    <p class="inv-request">request the pleasure of your company<br>at the wedding of their younger daughter</p>
+    <div class="inv-names"><span>Aashritha Venkataraman</span><i>with</i><span>Harish Ramasamy</span></div>
+    <hr class="inv-rule">
+    <button class="btn" onclick="openInvite()">Open the Invite ▶&#xFE0E;</button>
+  </div>
 </div>
 
+<button class="back" id="back" onclick="backToCard()" aria-label="Back to the invitation">←</button>
 <button class="mute" id="mute" onclick="toggleMute()" aria-label="Mute music">🔊</button>
 
 <!-- 1. HELLO -->
 <section class="hello">
   <div class="wrap">
-    <h1>Aashritha<br><span class="amp">&amp;</span> Harish</h1>
     <p class="bio">
       Meet <b>Harish Ramasamy</b>, an architect by profession and a lovely boy by heart, who fell for (and with)
       <b>Aashritha Venkataraman</b>, a data analyst who ran every model she had and still couldn't find a variable
@@ -205,7 +237,7 @@
 </section>
 
 <audio id="bgm" loop preload="auto">
-  <source src="Mangal_rang_short.mp3" type="audio/mpeg">
+  <source src="Mangal_rang_long.mp3" type="audio/mpeg">
 </audio>
 
 <script>
@@ -218,6 +250,12 @@
     document.getElementById('intro').classList.add('hidden');
     document.body.classList.remove('locked');
     typeTagline();
+  }
+
+  function backToCard(){
+    window.scrollTo(0, 0);
+    document.getElementById('intro').classList.remove('hidden');
+    document.body.classList.add('locked');
   }
 
   function toggleMute(){
